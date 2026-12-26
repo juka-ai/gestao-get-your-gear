@@ -1,0 +1,24 @@
+:root{--verde:#1F332C;--marfim:#F4EEDF;--champanhe:#D9C9A0;--salvia:#8D9A90}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfim);color:var(--verde);font:17px/1.55 Karla,"Avenir Next",Avenir,"Segoe UI",sans-serif}
+header{background:var(--verde);padding:28px 16px}
+header div,main,footer{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header img{height:52px;display:block}
+main{padding-top:40px;padding-bottom:24px}
+h1,h2{font-family:Bitter,Georgia,serif;line-height:1.2;text-wrap:balance}
+h1{font-size:34px;margin:0 0 12px}
+h2{font-size:21px;margin:40px 0 10px}
+p{margin:0 0 14px;max-width:62ch}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:6px}
+.tabela{overflow-x:auto;border:1px solid var(--salvia);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #dcd8cb;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{background:#e9e3d2}
+.n{text-align:right}
+.nota{font-size:14px;color:#56655d;margin-top:8px}
+footer{border-top:1px solid var(--salvia);padding-top:16px;padding-bottom:32px;font-size:14px;color:#56655d}
+button{font:inherit;font-weight:700;background:var(--verde);color:var(--marfim);border:0;padding:12px 20px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--champanhe);outline-offset:2px}
+a{color:inherit}

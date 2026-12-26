@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Retorno da autorização</title>
+<link rel="icon" href="../icone.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header><div><img src="../logo.svg" alt="Get Your Gear"></div></header>
+<main>
+<h1 id="titulo">Retorno da autorização</h1>
+<p id="texto">Esta página recebe a resposta da autorização. Não há nada para fazer aqui agora.</p>
+<button id="copiar" hidden>Copiar endereço</button>
+<p class="nota" id="aviso" role="status"></p>
+</main>
+<script>
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+if(q.has("code")){
+  $("titulo").textContent="Autorização recebida";
+  $("texto").textContent="Copie o endereço e cole na janela que está aberta no Mac. Ele vale uma vez só e por pouco tempo.";
+  const b=$("copiar");b.hidden=false;
+  b.onclick=()=>navigator.clipboard.writeText(location.href).then(
+    ()=>{$("aviso").textContent="Copiado. Agora cole na janela do Mac."},
+    ()=>{$("aviso").textContent="Não deu para copiar. Copie da barra de endereço."});
+}else if(q.has("error")){
+  $("titulo").textContent="A autorização não foi concluída";
+  $("texto").textContent="Nada foi liberado. Volte à conversa e tente de novo.";
+}
+</script>
+</body>
+</html>
